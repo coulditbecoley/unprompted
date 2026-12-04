@@ -24,7 +24,10 @@ REM must not also cost the history.
 "%SYNC_PYTHON%" scripts\sync_analytics.py >> "%TEMP%\unprompted-sync.log" 2>&1
 set "ANALYTICS_EXIT=%ERRORLEVEL%"
 
-"%SYNC_PYTHON%" scripts\backup.py >> "%TEMP%\unprompted-sync.log" 2>&1
+REM One hour, not the 30 minute default: the backup re-reads every stored file
+REM (about 10,500 on 2026-12-04, plus about 1,365 a week) and had reached 26
+REM minutes for the first destination, so the second one timed out.
+"%SYNC_PYTHON%" scripts\backup.py --deadline 3600 >> "%TEMP%\unprompted-sync.log" 2>&1
 set "BACKUP_EXIT=%ERRORLEVEL%"
 set "RESTORE_EXIT=0"
 set "WEEKDAY="
