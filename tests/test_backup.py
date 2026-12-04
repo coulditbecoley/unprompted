@@ -166,7 +166,7 @@ def test_daily_hook_runs_backup_and_sunday_restore(tmp_path, weekday, backup_exi
     result = subprocess.run(["cmd.exe", "/d", "/c", "scripts\\sync-vault.cmd"], cwd=repo,
                             env={**os.environ, "TEMP": str(tmp_path)}, capture_output=True, text=True, timeout=60)
     assert result.returncode == expected, result.stdout + result.stderr
-    assert (repo / "calls").read_text().splitlines() == (["", "--restore-check"] if weekday == 6 else [""])
+    assert (repo / "calls").read_text().splitlines() == (["--deadline 3600", "--restore-check"] if weekday == 6 else ["--deadline 3600"])
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows junction")
 def test_junction_not_followed(fixture):
